@@ -8,6 +8,10 @@ The line (159 characters, one line): a broccoli recipe whose trick is
 roasting cut-side down, untouched, for 12 minutes, then pressing the
 hot cut face into parmesan so it sets into a crisp cheese crust,
 finished with lemon zest.
+
+The self-audit (--check) also rejects leading/trailing whitespace and
+double spaces: either would waste characters in a 160-character budget
+or make the line look sloppy to a judge.
 """
 
 import argparse
@@ -44,6 +48,10 @@ def check(text):
         problems.append("length %d outside 1-160" % len(text))
     if not text.strip():
         problems.append("text is only whitespace")
+    if text != text.strip():
+        problems.append("leading or trailing whitespace")
+    if "  " in text:
+        problems.append("double space")
     if "\n" in text or "\r" in text:
         problems.append("text is not one line")
     try:
